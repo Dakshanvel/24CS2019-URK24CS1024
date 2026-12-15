@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+    <style>
+        body { font-family: sans-serif; margin: 30px; }
+        form { margin-bottom: 20px; }
+        input, button { padding: 6px 10px; margin-right: 5px; }
+        table { border-collapse: collapse; width: 60%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+    <h3>{{ "Edit Student" if edit_student else "Add Student" }}</h3>
+    
+    <form method="POST">
+        <input type="text" name="name" placeholder="Name" value="{{ edit_student.name if edit_student else '' }}" required>
+        <input type="text" name="course" placeholder="Course" value="{{ edit_student.course if edit_student else '' }}" required>
+        <input type="text" name="grade" placeholder="Grade" value="{{ edit_student.grade if edit_student else '' }}" required>
+        <button type="submit">{{ "Update" if edit_student else "Add" }}</button>
+        {% if edit_student %}
+            <a href="/">Cancel</a>
+        {% endif %}
+    </form>
+
+    <h3>Student List</h3>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Grade</th>
+            <th>Action</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.name }}</td>
+            <td>{{ s.course }}</td>
+            <td>{{ s.grade }}</td>
+            <td>
+                <a href="/edit/{{ s.id }}">Edit</a>
+                <form method="POST" action="/delete/{{ s.id }}" style="display:inline;">
+                    <button type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
